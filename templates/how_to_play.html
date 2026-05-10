@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}How to Play{% endblock %}
+{% block content %}
+<section class="section how-to-play">
+    <h1 class="page-title">📖 How to Play <span class="accent">PyQuest</span></h1>
+    <div class="instructions-grid">
+        <div class="instruction-card glass" style="--delay:0.1s">
+            <div class="inst-number">01</div>
+            <div class="inst-icon">📚</div>
+            <h3>Learn the Concept</h3>
+            <p>Each level teaches a Python concept with clear explanations and real code examples. Read carefully and understand the concept before attempting the quiz.</p>
+        </div>
+        <div class="instruction-card glass" style="--delay:0.2s">
+            <div class="inst-number">02</div>
+            <div class="inst-icon">💻</div>
+            <h3>Study Code Examples</h3>
+            <p>Every level includes practical code examples with syntax highlighting. Study them to understand how the concept works in real Python code.</p>
+        </div>
+        <div class="instruction-card glass" style="--delay:0.3s">
+            <div class="inst-number">03</div>
+            <div class="inst-icon">🎯</div>
+            <h3>Take the Quiz</h3>
+            <p>Answer 3 multiple-choice questions to test your understanding. You need at least 40% to pass a level. Aim for 90%+ for 3 stars!</p>
+        </div>
+        <div class="instruction-card glass" style="--delay:0.4s">
+            <div class="inst-number">04</div>
+            <div class="inst-icon">⭐</div>
+            <h3>Earn Stars & XP</h3>
+            <p>Score 40%+ for ⭐, 70%+ for ⭐⭐, 90%+ for ⭐⭐⭐. Each correct answer earns 15 XP. Perfect scores get bonus XP! Build your ranking!</p>
+        </div>
+        <div class="instruction-card glass" style="--delay:0.5s">
+            <div class="inst-number">05</div>
+            <div class="inst-icon">🔥</div>
+            <h3>Build Streaks</h3>
+            <p>Play every day to build your streak counter! Consistency is key to mastering Python. Don't break the chain!</p>
+        </div>
+        <div class="instruction-card glass" style="--delay:0.6s">
+            <div class="inst-number">06</div>
+            <div class="inst-icon">🏆</div>
+            <h3>Climb the Ranks</h3>
+            <p>From 🌱 Beginner to 🐍 Python Legend — earn XP to unlock higher ranks. Complete all 100 levels to achieve Python Mastery!</p>
+        </div>
+    </div>
+    <div class="scoring-table glass">
+        <h3>📊 Scoring System</h3>
+        <table>
+            <thead><tr><th>Score</th><th>Stars</th><th>Rating</th></tr></thead>
+            <tbody>
+                <tr><td>90-100%</td><td>⭐⭐⭐</td><td class="text-gold">Excellent!</td></tr>
+                <tr><td>70-89%</td><td>⭐⭐</td><td class="text-green">Great!</td></tr>
+                <tr><td>40-69%</td><td>⭐</td><td class="text-blue">Passed</td></tr>
+                <tr><td>0-39%</td><td>—</td><td class="text-red">Try Again</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="rank-table glass">
+        <h3>🏅 Rank System</h3>
+        <div class="ranks-grid">
+            <div class="rank-item">🌱 Beginner <small>0 XP</small></div>
+            <div class="rank-item">📘 Learner <small>200 XP</small></div>
+            <div class="rank-item">💻 Coder <small>500 XP</small></div>
+            <div class="rank-item">🔧 Developer <small>1000 XP</small></div>
+            <div class="rank-item">⚡ Skilled Dev <small>1800 XP</small></div>
+            <div class="rank-item">🏗️ Engineer <small>2800 XP</small></div>
+            <div class="rank-item">🚀 Senior Dev <small>4000 XP</small></div>
+            <div class="rank-item">🌟 Expert <small>5500 XP</small></div>
+            <div class="rank-item">👑 Master <small>7500 XP</small></div>
+            <div class="rank-item">🐍 Python Legend <small>10000 XP</small></div>
+        </div>
+    </div>
+    <div class="cta-center">
+        <a href="{{ url_for('play_level', level_num=1) }}" class="btn btn-primary btn-glow btn-lg pulse">🚀 Start Level 1 Now!</a>
+    </div>
+</section>
+{% endblock %}

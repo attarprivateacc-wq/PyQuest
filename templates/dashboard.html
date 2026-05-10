@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<section class="section dashboard-page">
+    <h1 class="page-title">📊 <span class="accent">Dashboard</span></h1>
+    
+    <div class="dash-top-grid">
+        <div class="dash-card glass dash-profile">
+            <div class="profile-rank-icon">{{ data.rank.split(' ')[0] if data.rank else '🌱' }}</div>
+            <h2 class="profile-rank">{{ data.rank }}</h2>
+            <div class="profile-xp">{{ data.xp }} XP</div>
+            <div class="profile-level">Currently on Level {{ data.current_level }}</div>
+        </div>
+        <div class="dash-card glass">
+            <div class="dc-icon">📈</div>
+            <div class="dc-value">{{ progress }}%</div>
+            <div class="dc-label">Overall Progress</div>
+            <div class="progress-bar"><div class="progress-fill" style="width:{{ progress }}%"></div></div>
+        </div>
+        <div class="dash-card glass">
+            <div class="dc-icon">🎯</div>
+            <div class="dc-value">{{ accuracy }}%</div>
+            <div class="dc-label">Accuracy</div>
+        </div>
+        <div class="dash-card glass">
+            <div class="dc-icon">🔥</div>
+            <div class="dc-value">{{ data.streak }}</div>
+            <div class="dc-label">Day Streak</div>
+        </div>
+        <div class="dash-card glass">
+            <div class="dc-icon">✅</div>
+            <div class="dc-value">{{ completed }}/{{ total }}</div>
+            <div class="dc-label">Levels Completed</div>
+        </div>
+        <div class="dash-card glass">
+            <div class="dc-icon">🏅</div>
+            <div class="dc-value">{{ data.badges|length }}</div>
+            <div class="dc-label">Badges Earned</div>
+        </div>
+    </div>
+
+    {% if data.badges %}
+    <div class="dash-section glass">
+        <h2>🏆 Badges</h2>
+        <div class="badges-grid">
+            {% for badge in data.badges %}
+            <div class="badge-earned">{{ badge }}</div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="dash-section glass">
+        <h2>📚 Category Progress</h2>
+        <div class="cat-progress-list">
+            {% for cat in cat_progress %}
+            <div class="cat-prog-item">
+                <div class="cpi-header">
+                    <span>{{ cat.icon }} {{ cat.name }}</span>
+                    <span>{{ cat.done }}/{{ cat.total }}</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width:{{ cat.percent }}%; background:{{ cat.color }}"></div></div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    {% if recent %}
+    <div class="dash-section glass">
+        <h2>🕐 Recent Activity</h2>
+        <table class="results-table">
+            <thead><tr><th>Level</th><th>Title</th><th>Score</th><th>Date</th></tr></thead>
+            <tbody>
+                {% for r in recent %}
+                <tr>
+                    <td><span class="level-pill">{{ r.level }}</span></td>
+                    <td>{{ r.title }}</td>
+                    <td><span class="score-pill {% if r.score >= 90 %}score-gold{% elif r.score >= 70 %}score-green{% elif r.score >= 40 %}score-blue{% else %}score-red{% endif %}">{{ r.score }}%</span></td>
+                    <td>{{ r.date }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+
+    <div class="dash-actions">
+        <a href="{{ url_for('play_level', level_num=data.current_level) }}" class="btn btn-primary btn-glow">▶️ Continue Playing</a>
+        <form action="{{ url_for('reset_game') }}" method="POST" style="display:inline" onsubmit="return confirm('Reset ALL progress? This cannot be undone!')">
+            <button type="submit" class="btn btn-danger">🗑️ Reset Progress</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

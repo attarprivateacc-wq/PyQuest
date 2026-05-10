@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Level {{ level_num }}{% endblock %}
+{% block content %}
+<section class="section level-page">
+    <div class="level-header">
+        <div class="level-nav">
+            {% if level_num > 1 %}<a href="{{ url_for('play_level', level_num=level_num-1) }}" class="btn btn-sm btn-outline">◀ Prev</a>{% endif %}
+            <div class="level-badge">
+                <span class="level-icon">{{ level.icon }}</span>
+                <span class="level-num">Level {{ level_num }}/{{ total_levels }}</span>
+            </div>
+            {% if level_num < total_levels %}<a href="{{ url_for('play_level', level_num=level_num+1) }}" class="btn btn-sm btn-outline">Next ▶</a>{% endif %}
+        </div>
+        <h1 class="level-title">{{ level.title }}</h1>
+        <div class="level-category-tag" style="--cat-color: {% if level.category == 'Python Basics' %}#00ff88{% elif level.category == 'Control Flow' %}#7c3aed{% elif level.category == 'Data Structures' %}#f59e0b{% elif level.category == 'Functions' %}#06b6d4{% elif level.category == 'File Handling & Modules' %}#ec4899{% elif level.category == 'OOP Basics' %}#10b981{% elif level.category == 'Advanced OOP & Errors' %}#8b5cf6{% elif level.category == 'Advanced Python' %}#f43f5e{% elif level.category == 'Python in Practice' %}#0ea5e9{% else %}#eab308{% endif %}">{{ level.category }}</div>
+    </div>
+
+    <div class="level-content-grid">
+        <div class="concept-section glass">
+            <h2>📘 Concept</h2>
+            <p class="concept-text">{{ level.concept }}</p>
+            <div class="key-points">
+                <h3>🔑 Key Points</h3>
+                <ul>
+                {% for point in level.key_points %}
+                    <li>{{ point }}</li>
+                {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+        <div class="code-section glass">
+            <h2>💻 Code Example</h2>
+            <div class="code-block">
+                <div class="code-header">
+                    <span class="code-dots"><span></span><span></span><span></span></span>
+                    <span class="code-filename">example.py</span>
+                </div>
+                <pre><code>{{ level.code }}</code></pre>
+            </div>
+        </div>
+    </div>
+
+    <div class="quiz-section glass">
+        <h2>🎯 Quiz Time!</h2>
+        <p class="quiz-intro">Test your understanding. Score 40% or more to pass this level!</p>
+        <form action="{{ url_for('submit_level', level_num=level_num) }}" method="POST" id="quizForm">
+            {% for q in level.questions %}
+            {% set q_idx = loop.index0 %}
+            <div class="question-card">
+                <div class="q-number">Q{{ loop.index }}</div>
+                <p class="q-text">{{ q.q }}</p>
+                <div class="options-grid">
+                    {% for opt in q.options %}
+                    <label class="option-label" id="opt-{{ q_idx }}-{{ loop.index0 }}">
+                        <input type="radio" name="q{{ q_idx }}" value="{{ loop.index0 }}" required>
+                        <span class="option-marker">{{ ['A','B','C','D'][loop.index0] }}</span>
+                        <span class="option-text">{{ opt }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary btn-glow btn-lg submit-btn">🚀 Submit Answers</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

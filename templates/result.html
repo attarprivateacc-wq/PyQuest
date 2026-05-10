@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Result - Level {{ level_num }}{% endblock %}
+{% block content %}
+<section class="section result-page">
+    <div class="result-hero {% if passed %}result-passed{% else %}result-failed{% endif %}">
+        <div class="result-stars">
+            {% for i in range(3) %}
+            <span class="star {% if i < stars %}star-earned{% endif %}">⭐</span>
+            {% endfor %}
+        </div>
+        <h1 class="result-score">{{ score }}%</h1>
+        <p class="result-label">{{ correct }}/{{ total }} Correct</p>
+        <div class="result-message glass">
+            <p>{{ message }}</p>
+        </div>
+    </div>
+
+    <div class="result-details-grid">
+        <div class="result-card glass">
+            <div class="rc-icon">⭐</div>
+            <div class="rc-label">XP Earned</div>
+            <div class="rc-value text-green">+{{ xp_earned }} XP</div>
+        </div>
+        <div class="result-card glass">
+            <div class="rc-icon">🏅</div>
+            <div class="rc-label">Current Rank</div>
+            <div class="rc-value">{{ data.rank }}</div>
+        </div>
+        <div class="result-card glass">
+            <div class="rc-icon">🔥</div>
+            <div class="rc-label">Streak</div>
+            <div class="rc-value">{{ data.streak }} Days</div>
+        </div>
+        <div class="result-card glass">
+            <div class="rc-icon">📈</div>
+            <div class="rc-label">Previous Best</div>
+            <div class="rc-value">{{ prev_best }}%</div>
+        </div>
+    </div>
+
+    <div class="answers-review glass">
+        <h2>📋 Answer Review</h2>
+        {% for q in level.questions %}
+        <div class="answer-item {% if answers[loop.index0].is_correct %}answer-correct{% else %}answer-wrong{% endif %}">
+            <div class="answer-status">{% if answers[loop.index0].is_correct %}✅{% else %}❌{% endif %}</div>
+            <div class="answer-content">
+                <p class="answer-q">Q{{ loop.index }}: {{ q.q }}</p>
+                <p class="answer-your">Your answer: <strong>{{ q.options[answers[loop.index0].selected|int] if answers[loop.index0].selected is not none else 'Not answered' }}</strong></p>
+                {% if not answers[loop.index0].is_correct %}
+                <p class="answer-correct-text">Correct answer: <strong class="text-green">{{ q.options[q.answer] }}</strong></p>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="result-actions">
+        <a href="{{ url_for('play_level', level_num=level_num) }}" class="btn btn-outline">🔄 Retry Level</a>
+        {% if passed and level_num < total_levels %}
+        <a href="{{ url_for('play_level', level_num=level_num+1) }}" class="btn btn-primary btn-glow pulse">▶️ Next Level ({{ level_num + 1 }})</a>
+        {% endif %}
+        <a href="{{ url_for('levels_map') }}" class="btn btn-secondary">🗺️ Level Map</a>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-outline">📊 Dashboard</a>
+    </div>
+</section>
+{% endblock %}

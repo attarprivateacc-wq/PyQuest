@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Level Map{% endblock %}
+{% block content %}
+<section class="section levels-page">
+    <h1 class="page-title">🗺️ Level <span class="accent">Map</span></h1>
+    <div class="level-progress-bar">
+        <div class="lpb-fill" style="width:{{ (data.levels_completed|length / levels|length * 100)|round }}%"></div>
+        <span class="lpb-text">{{ data.levels_completed|length }}/{{ levels|length }} Completed</span>
+    </div>
+    {% for cat in categories %}
+    {% set start = loop.index0 * 10 %}
+    <div class="level-category" style="--cat-color: {{ cat.color }}">
+        <h2 class="cat-header">{{ cat.icon }} {{ cat.name }} <small>(Levels {{ cat.levels }})</small></h2>
+        <div class="levels-grid">
+            {% for level in levels[start:start+10] %}
+            {% set completed = level.id|string in data.levels_completed %}
+            {% set locked = level.id > data.current_level and not completed %}
+            <a href="{% if not locked %}{{ url_for('play_level', level_num=level.id) }}{% else %}#{% endif %}"
+               class="level-node {% if completed %}completed{% elif locked %}locked{% elif level.id == data.current_level %}current{% endif %}">
+                <div class="node-number">{{ level.id }}</div>
+                <div class="node-icon">{% if locked %}🔒{% else %}{{ level.icon }}{% endif %}</div>
+                <div class="node-title">{{ level.title }}</div>
+                {% if completed %}
+                <div class="node-stars">
+                    {% for i in range(data.levels_completed[level.id|string].stars) %}⭐{% endfor %}
+                </div>
+                {% endif %}
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+</section>
+{% endblock %}

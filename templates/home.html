@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-particles"></div>
+    <div class="hero-content">
+        <div class="hero-badge">🎮 GAMIFIED LEARNING</div>
+        <h1 class="hero-title">
+            <span class="title-line">Master</span>
+            <span class="title-line accent-glow">Python</span>
+            <span class="title-line">Programming</span>
+        </h1>
+        <p class="hero-subtitle">Embark on an epic 100-level quest to become a Python Legend. Learn concepts, solve challenges, earn XP, and track your progress!</p>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <span class="stat-number">100</span>
+                <span class="stat-label">Levels</span>
+            </div>
+            <div class="hero-stat">
+                <span class="stat-number">300+</span>
+                <span class="stat-label">Questions</span>
+            </div>
+            <div class="hero-stat">
+                <span class="stat-number">10</span>
+                <span class="stat-label">Categories</span>
+            </div>
+        </div>
+        <div class="hero-actions">
+            {% if data.current_level > 1 %}
+            <a href="{{ url_for('play_level', level_num=data.current_level) }}" class="btn btn-primary btn-glow pulse">
+                ▶️ Continue Level {{ data.current_level }}
+            </a>
+            <a href="{{ url_for('levels_map') }}" class="btn btn-secondary">🗺️ Level Map</a>
+            {% else %}
+            <a href="{{ url_for('how_to_play') }}" class="btn btn-primary btn-glow pulse">🚀 Start Your Quest</a>
+            {% endif %}
+            <a href="{{ url_for('dashboard') }}" class="btn btn-outline">📊 Dashboard</a>
+        </div>
+    </div>
+    <div class="hero-image">
+        <img src="{{ url_for('static', filename='images/hero_banner.png') }}" alt="PyQuest Hero" class="hero-img floating">
+    </div>
+</section>
+
+{% if data.current_level > 1 %}
+<section class="section quick-stats">
+    <h2 class="section-title"><span class="accent">⚡</span> Your Progress</h2>
+    <div class="stats-grid">
+        <div class="stat-card glass">
+            <div class="stat-icon">🎯</div>
+            <div class="stat-value">{{ data.levels_completed|length }}/{{ total_levels }}</div>
+            <div class="stat-name">Levels Done</div>
+            <div class="progress-bar"><div class="progress-fill" style="width:{{ (data.levels_completed|length / total_levels * 100)|round }}%"></div></div>
+        </div>
+        <div class="stat-card glass">
+            <div class="stat-icon">⭐</div>
+            <div class="stat-value">{{ data.xp }}</div>
+            <div class="stat-name">Total XP</div>
+        </div>
+        <div class="stat-card glass">
+            <div class="stat-icon">🔥</div>
+            <div class="stat-value">{{ data.streak }}</div>
+            <div class="stat-name">Day Streak</div>
+        </div>
+        <div class="stat-card glass">
+            <div class="stat-icon">🏅</div>
+            <div class="stat-value">{{ data.rank }}</div>
+            <div class="stat-name">Current Rank</div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<section class="section categories-section">
+    <h2 class="section-title"><span class="accent">📚</span> Learning Path</h2>
+    <div class="categories-grid">
+        {% for cat in categories %}
+        <div class="category-card glass" style="--cat-color: {{ cat.color }}">
+            <div class="cat-icon">{{ cat.icon }}</div>
+            <h3 class="cat-name">{{ cat.name }}</h3>
+            <div class="cat-levels">Levels {{ cat.levels }}</div>
+            <div class="cat-bar"><div class="cat-fill" style="width:{% set ns = namespace(done=0) %}{% set parts = cat.levels.split('-') %}{% for l in range(parts[0]|int, parts[1]|int + 1) %}{% if l|string in data.levels_completed %}{% set ns.done = ns.done + 1 %}{% endif %}{% endfor %}{{ ns.done * 10 }}%"></div></div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section achievements-section">
+    <h2 class="section-title"><span class="accent">🏆</span> Achievements</h2>
+    <div class="achievements-showcase">
+        <img src="{{ url_for('static', filename='images/achievements.png') }}" alt="Achievements" class="achievements-img">
+        <div class="achievements-info">
+            <h3>Unlock Badges as You Progress!</h3>
+            <div class="badge-list">
+                <div class="badge-item {% if '🎯 First Step' in data.badges %}unlocked{% endif %}">🎯 First Step <small>(1 level)</small></div>
+                <div class="badge-item {% if '🔟 Double Digits' in data.badges %}unlocked{% endif %}">🔟 Double Digits <small>(10 levels)</small></div>
+                <div class="badge-item {% if '🌟 Quarter Century' in data.badges %}unlocked{% endif %}">🌟 Quarter Century <small>(25 levels)</small></div>
+                <div class="badge-item {% if '🏆 Halfway Hero' in data.badges %}unlocked{% endif %}">🏆 Halfway Hero <small>(50 levels)</small></div>
+                <div class="badge-item {% if '💎 Diamond Player' in data.badges %}unlocked{% endif %}">💎 Diamond Player <small>(75 levels)</small></div>
+                <div class="badge-item {% if '👑 Python Master' in data.badges %}unlocked{% endif %}">👑 Python Master <small>(100 levels)</small></div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
